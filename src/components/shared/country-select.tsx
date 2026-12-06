@@ -17,6 +17,7 @@ import {
   DrawerTitle,
   DrawerTrigger,
 } from "@/components/ui/drawer";
+import { Button } from "@/components/ui/button";
 import { InputGroupAddon } from "@/components/ui/input-group";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Text } from "@/components/ui/text";
@@ -146,8 +147,9 @@ const CountryList = ({ value, onSelect, autoFocus, className }: CountryListProps
           options.map((option, index) => {
             const selected = option.code === value;
             return (
-              <button
+              <Button
                 key={option.code}
+                variant="ghost"
                 id={`country-option-${option.code}`}
                 type="button"
                 role="option"
@@ -157,13 +159,13 @@ const CountryList = ({ value, onSelect, autoFocus, className }: CountryListProps
                 tabIndex={-1}
                 onMouseMove={() => setActiveIndex(index)}
                 onClick={() => onSelect(option.code)}
-                className="flex w-full items-center gap-3 rounded-md px-2 py-2 text-left text-sm transition-colors data-active:bg-accent data-active:text-accent-foreground"
+                className="h-auto w-full justify-start gap-3 rounded-md px-2 py-2 text-left font-normal data-active:bg-accent data-active:text-accent-foreground"
               >
                 <CountryFlag country={option.code} />
                 <span className="w-12 shrink-0 text-muted-foreground tabular-nums">+{option.callingCode}</span>
                 <span className="flex-1 truncate">{option.name}</span>
                 <CheckIcon className={cn("size-4 shrink-0 text-primary", !selected && "invisible")} />
-              </button>
+              </Button>
             );
           })
         )}
